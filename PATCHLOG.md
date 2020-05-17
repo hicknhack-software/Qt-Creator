@@ -21,3 +21,7 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Build the GDB engine with tests disabled.** Call the test-mode check only when compiling
   with test support.
+
+- **Recognize more C++ standard spellings in Qbs projects.** Accept draft and final C++20 and
+  C++23 spellings when configuring the code model, plus the draft C++26 spelling for GCC and
+  Clang.
