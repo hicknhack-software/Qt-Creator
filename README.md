@@ -9,6 +9,7 @@ and mobile device platforms.
 * [Extending Qt Creator Manual](https://doc.qt.io/qtcreator-extending/)
 * [Building Qt Creator from source](BUILDING.md)
 * [Contributing](CONTRIBUTING.md)
+* [Patch log](PATCHLOG.md)
 
 ## Supported Platforms
 
