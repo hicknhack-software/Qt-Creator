@@ -1,0 +1,20 @@
+# Patch log
+
+Changes maintained by the Qt Creator fork, in patch order.
+
+- **Build Qt Creator with Qbs on Windows.** Add Qbs CI and build and package CdbExt for x64 and
+  x86, including its Python modules. Fix Qt 6 and libclang compatibility and Qbs plugin
+  dependencies. Enable CMake builds of CdbExt and the interrupt helper with Visual Studio 2026.
+  Upload binaries from the platform jobs and omit upstream MCP registry aggregation.
+
+  Use the patched Qbs 3.4 rolling source, which supports exported object files in consuming products and
+  modern MSVC C++ modes and Visual Studio projects. It also fixes MSVC mutex initialization,
+  separate Qt library directories, plugin lookup, generated moc sources, and resource generation
+  with multi-config CMake.
+
+  The Qbs patches also skip empty C++ library groups, allow generated moc includes in
+  clang-tidy, remove an unused process member, and add a regression test for exported objects.
+  Qbs CI downloads Qt Creator from its release archive.
+
+  [Qbs patches used at this
+  point](https://github.com/hicknhack-software/Qt-Qbs/compare/e25b175bde8c9c3a62caf93f09c56952f5878618...ca5d7565d1951a9285d79e79cc084eb87daf9d98)
