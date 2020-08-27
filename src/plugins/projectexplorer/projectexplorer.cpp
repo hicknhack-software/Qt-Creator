@@ -3070,8 +3070,11 @@ void ProjectExplorerPluginPrivate::buildQueueFinished(bool success)
     if (success && ignoreErrors && !runConfiguration.isNull()) {
         executeRunConfiguration(runConfiguration.data(), runMode, request);
     } else {
-        if (BuildManager::tasksAvailable() && globalProjectExplorerSettings().popUpIssuesOnBuildError())
-            BuildManager::showTaskWindow();
+        if (BuildManager::tasksAvailable()) {
+            BuildManager::scrollToFirstTask();
+            if (globalProjectExplorerSettings().popUpIssuesOnBuildError())
+                BuildManager::showTaskWindow();
+        }
     }
     doUpdateRunActions();
 }

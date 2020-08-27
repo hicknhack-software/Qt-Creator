@@ -113,7 +113,7 @@ ProjectExplorerSettings::ProjectExplorerSettings(bool global)
     clearIssuesOnRebuild.setLabelPlacement(BoolAspect::LabelPlacement::Compact);
 
     popUpIssuesOnBuildError.setSettingsKey("ShowIssuesOnBuildError");
-    popUpIssuesOnBuildError.setDefaultValue(true);
+    popUpIssuesOnBuildError.setDefaultValue(false);
     popUpIssuesOnBuildError.setLabel(Tr::tr("Open issues list on build errors"));
     popUpIssuesOnBuildError.setLabelPlacement(BoolAspect::LabelPlacement::Compact);
 
