@@ -25,3 +25,7 @@ Changes maintained by the Qt Creator fork, in patch order.
 - **Recognize more C++ standard spellings in Qbs projects.** Accept draft and final C++20 and
   C++23 spellings when configuring the code model, plus the draft C++26 spelling for GCC and
   Clang.
+
+- **Navigate diagnostics in Compile Output.** Keep Next and Previous aligned with task
+  positions. Scroll to the first diagnostic when a build finishes with issues and keep Compile
+  Output visible by default.
