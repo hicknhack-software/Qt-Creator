@@ -29,3 +29,7 @@ Changes maintained by the Qt Creator fork, in patch order.
 - **Navigate diagnostics in Compile Output.** Keep Next and Previous aligned with task
   positions. Scroll to the first diagnostic when a build finishes with issues and keep Compile
   Output visible by default.
+
+- **Show the date in the IDE snapshot version.** Include the snapshot date in CMake and Qbs
+  builds. Let plugin-template CI use the upstream version to find the matching Qt Creator
+  developer package.
