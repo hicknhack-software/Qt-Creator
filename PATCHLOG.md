@@ -33,3 +33,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 - **Show the date in the IDE snapshot version.** Include the snapshot date in CMake and Qbs
   builds. Let plugin-template CI use the upstream version to find the matching Qt Creator
   developer package.
+
+- **Open Qbs targets in Visual Studio 2022.** Generate a Visual Studio project or debug a built
+  target from the project tree.
