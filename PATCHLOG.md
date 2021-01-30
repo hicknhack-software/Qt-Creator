@@ -36,3 +36,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Open Qbs targets in Visual Studio 2022.** Generate a Visual Studio project or debug a built
   target from the project tree.
+
+- **Keep your place when formatting on save.** Allow more time for formatting, preserve the
+  cursor and folded regions, and refresh the editor layout.
