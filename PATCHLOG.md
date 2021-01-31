@@ -39,3 +39,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Keep your place when formatting on save.** Allow more time for formatting, preserve the
   cursor and folded regions, and refresh the editor layout.
+
+- **Keep the cursor visible after cutting text.** Scroll the editor to the cursor if the cut
+  moves it out of view.
