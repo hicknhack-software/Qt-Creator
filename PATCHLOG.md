@@ -42,3 +42,7 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Keep the cursor visible after cutting text.** Scroll the editor to the cursor if the cut
   moves it out of view.
+
+- **Preserve C++ function signatures when editing declarations.** Retain trailing return types
+  and variadic arguments, including the comma before an ellipsis, when printing or rewriting a
+  type.
