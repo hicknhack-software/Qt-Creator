@@ -46,3 +46,8 @@ Changes maintained by the Qt Creator fork, in patch order.
 - **Preserve C++ function signatures when editing declarations.** Retain trailing return types
   and variadic arguments, including the comma before an ellipsis, when printing or rewriting a
   type.
+
+- **Align QML and JavaScript indentation.** Indent object literals and arrow-function bodies one
+  level within QML bindings, and apply consistent indentation to JavaScript object literals.
+
+  ![Auto-indenting a QML object literal and arrow-function body](doc/patchlog/qtcreator-21-qml-indentation.gif)
