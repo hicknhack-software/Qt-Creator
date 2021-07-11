@@ -1139,6 +1139,10 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
         *indentDepth = *savedIndentDepth + m_indentSize;
         *paddingDepth = *savedPaddingDepth;
     };
+    const auto saveLineStart = [&] {
+        *savedIndentDepth = column(tokenAt(0).begin());
+        *savedPaddingDepth = qMax(0, *savedIndentDepth - logicalDepth);
+    };
 
     switch (newState) {
     case objectdefinition_open: {
@@ -1166,20 +1170,15 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
     case objectliteral_assignment:
         if (lastToken)
             nestInSaved();
-        else
-            alignTo(column(tokenAt(tokenIndex() + 1).begin()));
         break;
 
     case expression_or_objectdefinition:
-        alignTo(tokenPosition);
         break;
 
     case expression_or_label:
-        if (*indentDepth == tokenPosition) {
-            *indentDepth += 2*m_indentSize;
-            *paddingDepth += 2*m_indentSize;
-        } else {
-            alignTo(tokenPosition);
+        if (firstToken) {
+            saveLineStart();
+            alignTo(*savedIndentDepth + m_indentSize);
         }
         break;
 
@@ -1190,14 +1189,8 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
             if (parentState.type != expression_or_objectdefinition
                     && parentState.type != expression_or_label
                     && parentState.type != binding_assignment) {
-                *indentDepth += 2*m_indentSize;
-                *paddingDepth += 2*m_indentSize;
+                alignTo(*savedIndentDepth + m_indentSize);
             }
-        }
-        // expression_or_objectdefinition and expression_or_label have already consumed the first token
-        else if (parentState.type != expression_or_objectdefinition
-                 && parentState.type != expression_or_label) {
-            alignTo(tokenPosition);
         }
         break;
 
@@ -1213,17 +1206,7 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
         break;
 
     case bracket_open:
-        if (parentState.type == expression && state(1).type == binding_assignment) {
-            saveFrom(state(2));
-            nestInSaved();
-        } else if (parentState.type == objectliteral_assignment) {
-            saveFrom(parentState);
-            nestInSaved();
-        } else if (!lastToken) {
-            alignTo(tokenPosition + 1);
-        } else {
-            nestInSaved();
-        }
+        nestInSaved();
         break;
 
     case function_start:
@@ -1236,18 +1219,17 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
     case statement_with_condition_paren_open:
     case signal_arglist_open:
     case function_arglist_open:
+    case expression_continuation:
+        alignTo(*savedIndentDepth + m_indentSize);
+        break;
     case paren_open:
-        if (!lastToken)
-            alignTo(tokenPosition + 1);
-        else
-            *indentDepth += m_indentSize;
+        saveLineStart();
+        alignTo(*savedIndentDepth + m_indentSize);
         break;
 
     case ternary_op:
-        if (!lastToken)
-            alignTo(tokenPosition + tk.length + 1);
-        else
-            *indentDepth += m_indentSize;
+        if (!firstToken)
+            alignTo(*savedIndentDepth + m_indentSize);
         break;
 
     case jsblock_open:
@@ -1258,30 +1240,14 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
         }
         Q_FALLTHROUGH();
     case substatement_open:
-        // special case for "foo: {" and "property int foo: {"
-        if (parentState.type == binding_assignment)
-            saveFrom(state(1));
+    case substatement:
         nestInSaved();
         break;
 
-    case substatement:
-        *indentDepth += m_indentSize;
-        break;
-
     case objectliteral_open:
-        if (parentState.type == expression
-                || parentState.type == objectliteral_assignment) {
-            // undo the continuation indent of the expression
-            if (state(1).type == expression_or_label)
-                restoreFrom(state(1));
-            else
-                restoreFrom(parentState);
-            *savedIndentDepth = *indentDepth;
-            *savedPaddingDepth = *paddingDepth;
-        }
-        *indentDepth += m_indentSize;
+        saveLineStart();
+        nestInSaved();
         break;
-
 
     case statement_with_condition:
     case try_statement:
@@ -1290,15 +1256,8 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
     case if_statement:
     case do_statement:
     case switch_statement:
-        if (firstToken) {
-            *savedIndentDepth = tokenPosition;
-            *savedPaddingDepth = 0;
-        } else if (parentState.type == binding_assignment) {
-            *savedIndentDepth = tokenPosition;
-            *savedPaddingDepth = tokenPosition - logicalDepth;
-        }
-        // ### continuation
-        *indentDepth = *savedIndentDepth; // + 2*m_indentSize;
+        saveLineStart();
+        *indentDepth = *savedIndentDepth;
         *paddingDepth = *savedPaddingDepth;
         // special case for 'else if'
         if (!firstToken
@@ -1322,13 +1281,7 @@ void QtStyleCodeFormatter::onEnter(int newState, int *indentDepth, int *savedInd
     }
 
     case condition_open:
-        // fixed extra indent when continuing 'if (', but not for 'else if ('
-        if (tokenPosition <= *indentDepth + m_indentSize) {
-            *indentDepth += 2*m_indentSize;
-            *paddingDepth += 2*m_indentSize;
-        } else {
-            alignTo(tokenPosition + 1);
-        }
+        alignTo(*savedIndentDepth + m_indentSize);
         break;
 
     case case_start:
@@ -1451,13 +1404,6 @@ void QtStyleCodeFormatter::adjustIndent(const QList<Token> &tokens, int startLex
     case Finally:
         if (topState.type == maybe_catch_or_finally)
             restoreFrom(state(1));
-        break;
-
-    case Colon:
-        if (topState.type == ternary_op) {
-            *indentDepth -= 2;
-            *paddingDepth -= 2;
-        }
         break;
 
     case Question:

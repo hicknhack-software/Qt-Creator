@@ -200,13 +200,13 @@ void QmlJSToolsTest::test_qmlContinuationAlign_data()
     QTest::newRow("js, with spaces") << int(TabSettingsData::ContinuationAlignWithSpaces) << js
         << QString("function foo() {\n"
                    "\tvar i = bar(a, b,\n"
-                   "\t            c, d)\n"
+                   "\t    c, d)\n"
                    "}\n");
     QTest::newRow("js, with regular indent") << int(TabSettingsData::ContinuationAlignWithIndent)
         << js
         << QString("function foo() {\n"
                    "\tvar i = bar(a, b,\n"
-                   "\t\t\t\tc, d)\n"
+                   "\t\tc, d)\n"
                    "}\n");
 
     const QString qml =
@@ -225,14 +225,14 @@ void QmlJSToolsTest::test_qmlContinuationAlign_data()
         << QString("import QtQuick\n"
                    "Item {\n"
                    "\twidth: Math.max(a,\n"
-                   "\t                b)\n"
+                   "\t    b)\n"
                    "}\n");
     QTest::newRow("qml, with regular indent") << int(TabSettingsData::ContinuationAlignWithIndent)
         << qml
         << QString("import QtQuick\n"
                    "Item {\n"
                    "\twidth: Math.max(a,\n"
-                   "\t\t\t\t\tb)\n"
+                   "\t\tb)\n"
                    "}\n");
 }
 
@@ -275,12 +275,12 @@ void QmlJSToolsTest::test_qmlCleanWhitespaceContinuation_data()
     QTest::newRow("with spaces") << int(TabSettingsData::ContinuationAlignWithSpaces)
         << QString("function foo() {\n"
                    "\tvar i = bar(a, b,\n"
-                   "\t            c, d)\n"
+                   "\t    c, d)\n"
                    "}\n");
     QTest::newRow("with regular indent") << int(TabSettingsData::ContinuationAlignWithIndent)
         << QString("function foo() {\n"
                    "\tvar i = bar(a, b,\n"
-                   "\t\t\t\tc, d)\n"
+                   "\t\tc, d)\n"
                    "}\n");
 }
 
@@ -301,7 +301,7 @@ void QmlJSToolsTest::test_qmlCleanWhitespaceContinuation()
     // An indentation of tabs only is left alone, so start from aligned spaces.
     doc.setPlainText("function foo() {\n"
                      "\tvar i = bar(a, b,\n"
-                     "\t            c, d)\n"
+                     "\t    c, d)\n"
                      "}\n");
 
     // The whitespace cleanup that runs on save.
