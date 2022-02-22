@@ -248,6 +248,11 @@ void IVersionControl::requestTopic(const FilePath &repository)
     }, Qt::QueuedConnection);
 }
 
+VcsChangeSet IVersionControl::localChanges(const Utils::FilePath &)
+{
+    return {};
+}
+
 void IVersionControl::fillDefaultFileActionMenu(QMenu *menu,
                                                 IVersionControl *vc,
                                                 const Utils::FilePath &topLevel,

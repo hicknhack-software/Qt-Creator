@@ -51,3 +51,8 @@ Changes maintained by the Qt Creator fork, in patch order.
   level within QML bindings, and apply consistent indentation to JavaScript object literals.
 
   ![Auto-indenting a QML object literal and arrow-function body](doc/patchlog/qtcreator-21-qml-indentation.gif)
+
+- **See Git changes in the Projects tree.** Use theme colors for modified and untracked files
+  and mark folders that contain changes.
+
+  ![Saving a file highlights it in the Projects tree](doc/patchlog/qtcreator-21-git-project-tree.gif)
