@@ -17,6 +17,13 @@ QT_FORWARD_DECLARE_CLASS(QMenu);
 
 namespace Core {
 
+enum class VcsChangeType {
+    Unchanged,
+    FileChanged,
+    FileUntracked,
+    FolderContainsChanges,
+};
+using VcsChangeSet = QHash<Utils::FilePath, VcsChangeType>;
 namespace Internal { class IVersionControlPrivate; }
 
 class CORE_EXPORT IVersionControl : public QObject
@@ -179,6 +186,8 @@ public:
     void invalidateTopic(const Utils::FilePath &repository, TopicRefresh refresh = TopicRefresh::ResolveDirectories);
     void monitorTopic(const Utils::FilePath &repository, QObject *owner);
     void unmonitorTopic(const Utils::FilePath &repository, QObject *owner);
+
+    virtual VcsChangeSet localChanges(const Utils::FilePath &directory);
 
     /*!
      * Display annotation for \a file and scroll to \a line.
