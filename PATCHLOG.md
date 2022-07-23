@@ -56,3 +56,8 @@ Changes maintained by the Qt Creator fork, in patch order.
   and mark folders that contain changes.
 
   ![Saving a file highlights it in the Projects tree](doc/patchlog/qtcreator-21-git-project-tree.gif)
+
+- **Open MSVC diagnostics at the right line and column.** Parse caret diagnostics and attach
+  source context and notes to the corresponding issue.
+
+  ![Navigating and opening MSVC caret diagnostics](doc/patchlog/qtcreator-21-msvc-diagnostics.gif)
