@@ -61,3 +61,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   source context and notes to the corresponding issue.
 
   ![Navigating and opening MSVC caret diagnostics](doc/patchlog/qtcreator-21-msvc-diagnostics.gif)
+
+- **Resolve brace-initialized C++ expressions.** Handle constructor expressions written with
+  curly braces in the code model.
