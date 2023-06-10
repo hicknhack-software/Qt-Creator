@@ -64,3 +64,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Resolve brace-initialized C++ expressions.** Handle constructor expressions written with
   curly braces in the code model.
+
+- **Hear when a long build finishes.** Set a duration threshold and choose separate media files
+  for successful and failed builds.
