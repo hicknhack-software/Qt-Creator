@@ -67,3 +67,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Hear when a long build finishes.** Set a duration threshold and choose separate media files
   for successful and failed builds.
+
+- **Avoid an extra blank line during QML brace insertion.** Keep automatic closing-brace
+  insertion consistent when pressing Return.
