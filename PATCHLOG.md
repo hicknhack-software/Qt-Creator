@@ -18,3 +18,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
   [Qbs patches used at this
   point](https://github.com/hicknhack-software/Qt-Qbs/compare/e25b175bde8c9c3a62caf93f09c56952f5878618...ca5d7565d1951a9285d79e79cc084eb87daf9d98)
+
+- **Build the GDB engine with tests disabled.** Call the test-mode check only when compiling
+  with test support.
