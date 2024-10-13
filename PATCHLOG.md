@@ -77,3 +77,8 @@ Changes maintained by the Qt Creator fork, in patch order.
 - **Control Qbs targets in the Run selector.** Support `qtcHideRunnable` and
   `qtcHideRunSelector`. Shut down inactive Qbs sessions and cancel their pending reparses when
   switching build configurations.
+
+- **Collapse a project or folder subtree in one action.** The Collapse action closes the
+  selected node and its descendants. Reopening the node leaves its children collapsed.
+
+  ![Collapsing and reopening a project subtree](doc/patchlog/qtcreator-21-collapse-project-tree.gif)
