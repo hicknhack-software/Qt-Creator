@@ -82,3 +82,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   selected node and its descendants. Reopening the node leaves its children collapsed.
 
   ![Collapsing and reopening a project subtree](doc/patchlog/qtcreator-21-collapse-project-tree.gif)
+
+- **Recognize `.cppm` C++ module files.** Identify them as C++ source in the editor, the project
+  file selector, and qmake project trees.
