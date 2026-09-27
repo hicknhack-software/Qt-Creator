@@ -85,3 +85,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Recognize `.cppm` C++ module files.** Identify them as C++ source in the editor, the project
   file selector, and qmake project trees.
+
+- **Test MSVC diagnostic locations.** Cover parsing the file, line, and column in the MSVC
+  output parser.
