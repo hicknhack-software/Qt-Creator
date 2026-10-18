@@ -88,3 +88,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Test MSVC diagnostic locations.** Cover parsing the file, line, and column in the MSVC
   output parser.
+
+- **Prepare Qt extraction directories for Windows Qbs CI.** Create the x64 kit directory and x86
+  Qt root before parallel extraction.
