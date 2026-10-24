@@ -89,3 +89,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Test MSVC diagnostic locations.** Cover parsing the file, line, and column in the MSVC
   output parser.
+
+- **Reduce MSVC memory use when building the Profiler.** Construct the dashboard cards
+  separately to avoid exhausting the compiler heap.
