@@ -91,3 +91,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Prepare Qt extraction directories for Windows Qbs CI.** Create the x64 kit directory and x86
   Qt root before parallel extraction.
+
+- **Build the Profiler in Qbs CI.** Install Qt CanvasPainter to enable tracing and the Profiler
+  in the Qbs build.
