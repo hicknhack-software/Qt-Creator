@@ -91,3 +91,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Reduce MSVC memory use when building the Profiler.** Construct the dashboard cards
   separately to avoid exhausting the compiler heap.
+
+- **Build the Profiler in Qbs CI.** Install Qt CanvasPainter to enable tracing and the Profiler
+  in the Qbs build.
