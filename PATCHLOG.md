@@ -94,3 +94,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Build the Profiler in Qbs CI.** Install Qt CanvasPainter to enable tracing and the Profiler
   in the Qbs build.
+
+- **Set the Windows API target for CdbExt consistently.** Use the Qt Creator Windows 10 target
+  for both build systems, including standalone CDB and Qt 5 Qbs builds.
