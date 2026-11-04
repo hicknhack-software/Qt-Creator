@@ -105,3 +105,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   disable unused automatic Go and npm caching.
 
 - **Use packaged Qbs 3.4.0 in Windows CI.** Update the Qbs executable used to build Qt Creator.
+
+- **Build the Profiler on other C libraries.** Compare glibc version macros directly so the
+  CTF loader builds with MinGW.
