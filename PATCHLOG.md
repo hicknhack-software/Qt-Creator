@@ -94,3 +94,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Build the Profiler in Qbs CI.** Install Qt CanvasPainter to enable tracing and the Profiler
   in the Qbs build.
+
+- **Fail CI if submodule checkout is incomplete.** Honor `.gitmodules` except for the patched
+  Qbs source. Remove obsolete overrides that could leave nested dependencies missing.
