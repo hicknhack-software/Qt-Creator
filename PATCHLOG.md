@@ -97,3 +97,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Set the Windows API target for CdbExt consistently.** Use the Qt Creator Windows 10 target
   for both build systems, including standalone CDB and Qt 5 Qbs builds.
+
+- **Fail CI if submodule checkout is incomplete.** Honor `.gitmodules` except for the patched
+  Qbs source. Remove obsolete overrides that could leave nested dependencies missing.
