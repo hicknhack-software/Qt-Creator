@@ -13,13 +13,13 @@ jobs:
           - name: "Windows 2026 MSVC"
             artifact: "Windows-MSVC"
             os: windows-latest
-            qt_version: "6.11.1"
+            qt_version: "6.12.0"
             qt_arch: "win64_msvc2022_64"
             qt_modules: qtimageformats qtserialport qtquicktimeline qtquick3d qt5compat qtshadertools qtmultimedia qtcanvaspainter
             qt_tools: tools_opensslv3_x64,qt.tools.opensslv3.win_x64
             qt_version_x86: "5.15.2"
             qt_arch_x86: "win32_msvc2019"
-            libclang_url: "https://github.com/hicknhack-software/Qt-llvm-project/releases/download/libclang-release_22.1.8_based_19-Jun-2026_12-26/libclang-release_22.1.8-based-windows-vs2022_64.7z"
+            libclang_url: "https://github.com/hicknhack-software/Qt-llvm-project/releases/download/libclang-release_23.1.1_based_15-Oct-2026_12-03/libclang-release_23.1.1-based-windows-vs2022_64.7z"
             jom_url: "https://download.qt.io/official_releases/jom/jom_1_1_7.zip"
             qbs_url: "https://download.qt.io/official_releases/qbs/3.2.0/qbs-windows-x86_64-3.2.0.zip"
             vcvars_x64: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat

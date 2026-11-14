@@ -100,3 +100,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Fail CI if submodule checkout is incomplete.** Honor `.gitmodules` except for the patched
   Qbs source. Remove obsolete overrides that could leave nested dependencies missing.
+
+- **Use Qt 6.12.0 in desktop CI.** Match the macOS 14.4 deployment target and use the mirrored
+  Windows libclang 23.1.1 package for Qbs builds.
