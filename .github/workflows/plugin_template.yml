@@ -15,8 +15,8 @@ on:
   workflow_dispatch:
 
 env:
-  CMAKE_VERSION: 3.29.6
-  NINJA_VERSION: 1.12.1
+  CMAKE_VERSION: 3.29.9
+  NINJA_VERSION: 1.13.2
 
 jobs:
   build:
@@ -58,7 +58,7 @@ jobs:
       run: >
         python scripts/plugin_template_ci.py expand
         --output plugin
-        --qt-version 6.11.1
+        --qt-version 6.11.3
         --qtc-version ${{ steps.versions.outputs.qtc_version }}
 
     - name: Install system libs and download Qt

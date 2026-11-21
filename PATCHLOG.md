@@ -97,3 +97,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Fail CI if submodule checkout is incomplete.** Honor `.gitmodules` except for the patched
   Qbs source. Remove obsolete overrides that could leave nested dependencies missing.
+
+- **Refresh build tools for Qt Creator 21.0.** Use Qt 6.11.3 for desktop and plugin-template
+  CI. Update CMake, Ninja, ccache and packaged Qbs, including the Linux glibc ccache archive.

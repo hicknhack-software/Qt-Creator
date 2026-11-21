@@ -7,14 +7,14 @@ on:
       - 'doc/**'
 
 env:
-  QT_VERSION: "6.11.1"
+  QT_VERSION: "6.11.3"
   MACOS_DEPLOYMENT_TARGET: "11.0"
   CLANG_VERSION: "23.1.1"
   ELFUTILS_VERSION: "0.175"
-  CMAKE_VERSION: "4.2.6"
-  NINJA_VERSION: "1.12.1"
+  CMAKE_VERSION: "4.2.8"
+  NINJA_VERSION: "1.13.2"
   BUILD_TYPE: Release
-  CCACHE_VERSION: 4.11.2
+  CCACHE_VERSION: 4.14.3
   QT_MIRRORS: download.qt.io;mirrors.ocf.berkeley.edu/qt;ftp.fau.de/qtproject;mirrors.sau.edu.cn/qt
 
 jobs:
@@ -544,7 +544,7 @@ jobs:
           set(ccache_dir "ccache-$ENV{CCACHE_VERSION}-windows-x86_64")
           set(ccache_archive "${ccache_dir}.zip")
         elseif ("${{ runner.os }}" STREQUAL "Linux")
-          set(ccache_dir "ccache-$ENV{CCACHE_VERSION}-linux-x86_64")
+          set(ccache_dir "ccache-$ENV{CCACHE_VERSION}-linux-x86_64-glibc")
           set(ccache_archive "${ccache_dir}.tar.xz")
         elseif ("${{ runner.os }}" STREQUAL "macOS")
           set(ccache_dir "ccache-$ENV{CCACHE_VERSION}-darwin")
