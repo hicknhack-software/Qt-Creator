@@ -106,3 +106,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Refresh the CI build tools.** Update CMake, Ninja, ccache, the Windows Vulkan SDK, and
   packaged Qbs to 3.3.1. Use the glibc ccache archive on Linux.
+
+- **Update GitHub Actions for Node 24.** Refresh the workflow and plugin-template actions and
+  disable unused automatic Go and npm caching.

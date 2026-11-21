@@ -32,7 +32,7 @@ jobs:
 
       - run: 7z x libclang.7z
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -79,7 +79,7 @@ jobs:
           qbs setup-qt $Env:QT_ROOT_DIR\bin\qmake.exe qt-x64
           qbs config profiles.qt-x64.baseProfile msvc-x64
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: Repo
 
@@ -121,7 +121,7 @@ jobs:
           qbs config profiles.qt-x86.baseProfile msvc-x86
 
       - name: x86 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.x"
           architecture: 'x86'
@@ -143,7 +143,7 @@ jobs:
         run: 7z a ../QtCreator-${{ matrix.config.qt_arch }}-${{ github.run_id }}.7z * -r
 
       - name: Upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: ${{ github.workspace }}/QtCreator-${{ matrix.config.qt_arch }}-${{ github.run_id }}.7z
           name: QtCreator-${{ matrix.config.qt_arch }}-${{ github.run_id }}.7z
