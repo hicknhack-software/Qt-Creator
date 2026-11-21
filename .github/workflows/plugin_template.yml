@@ -33,7 +33,7 @@ jobs:
         - { name: "macOS Latest Clang", os: macos-latest, platform: mac_x64 }
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Download Ninja and CMake
       uses: lukka/get-cmake@latest
@@ -72,7 +72,7 @@ jobs:
 
     - name: Download Qt Creator
       id: qt_creator
-      uses: qt-creator/install-dev-package@v2.1
+      uses: qt-creator/install-dev-package@v2.3
       with:
         version: ${{ steps.versions.outputs.qtc_version }}
         unzip-to: 'plugin/qtcreator'
