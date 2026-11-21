@@ -103,3 +103,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Use Qt 6.12.0 in desktop CI.** Match the macOS 14.4 deployment target and use the mirrored
   Windows libclang 23.1.1 package for Qbs builds.
+
+- **Refresh the CI build tools.** Update CMake, Ninja, ccache, the Windows Vulkan SDK, and
+  packaged Qbs to 3.3.1. Use the glibc ccache archive on Linux.

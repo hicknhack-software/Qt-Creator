@@ -21,7 +21,7 @@ jobs:
             qt_arch_x86: "win32_msvc2019"
             libclang_url: "https://github.com/hicknhack-software/Qt-llvm-project/releases/download/libclang-release_23.1.1_based_15-Oct-2026_12-03/libclang-release_23.1.1-based-windows-vs2022_64.7z"
             jom_url: "https://download.qt.io/official_releases/jom/jom_1_1_7.zip"
-            qbs_url: "https://download.qt.io/official_releases/qbs/3.2.0/qbs-windows-x86_64-3.2.0.zip"
+            qbs_url: "https://download.qt.io/official_releases/qbs/3.3.1/qbs-windows-x86_64-3.3.1.zip"
             vcvars_x64: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat
             vcvars_x86: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars32.bat
 

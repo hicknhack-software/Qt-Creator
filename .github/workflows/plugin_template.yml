@@ -15,8 +15,8 @@ on:
   workflow_dispatch:
 
 env:
-  CMAKE_VERSION: 3.29.6
-  NINJA_VERSION: 1.12.1
+  CMAKE_VERSION: 3.29.9
+  NINJA_VERSION: 1.13.2
 
 jobs:
   build:
