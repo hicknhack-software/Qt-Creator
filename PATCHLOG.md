@@ -100,3 +100,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Refresh build tools for Qt Creator 21.0.** Use Qt 6.11.3 for desktop and plugin-template
   CI. Update CMake, Ninja, ccache and packaged Qbs, including the Linux glibc ccache archive.
+
+- **Update GitHub Actions for Node 24.** Refresh the workflow and plugin-template actions and
+  disable unused automatic Go and npm caching.
