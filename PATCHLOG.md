@@ -108,3 +108,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Build the Profiler on other C libraries.** Compare glibc version macros directly so the
   CTF loader builds with MinGW.
+
+- **Prepare the x64 Qt kit directory for Windows Qbs CI.** Create the shared directory
+  before aqt starts extracting Qt archives in parallel.
