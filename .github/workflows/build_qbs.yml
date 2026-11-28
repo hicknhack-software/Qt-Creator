@@ -13,7 +13,7 @@ jobs:
           - name: "Windows 2026 MSVC"
             artifact: "Windows-MSVC"
             os: windows-latest
-            qt_version: "6.12.0"
+            qt_version: "6.12.1"
             qt_arch: "win64_msvc2022_64"
             qt_modules: qtimageformats qtserialport qtquicktimeline qtquick3d qt5compat qtshadertools qtmultimedia qtcanvaspainter
             qt_tools: tools_opensslv3_x64,qt.tools.opensslv3.win_x64

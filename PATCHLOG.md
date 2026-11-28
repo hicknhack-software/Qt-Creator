@@ -111,3 +111,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   disable unused automatic Go and npm caching.
 
 - **Use packaged Qbs 3.4.0 in Windows CI.** Update the Qbs executable used to build Qt Creator.
+
+- **Use Qt 6.12.1 in desktop and plugin-template CI.** Install the VA-API runtimes required by
+  Qt Multimedia on Ubuntu.
