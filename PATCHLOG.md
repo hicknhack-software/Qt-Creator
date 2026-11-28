@@ -103,3 +103,5 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Update GitHub Actions for Node 24.** Refresh the workflow and plugin-template actions and
   disable unused automatic Go and npm caching.
+
+- **Use packaged Qbs 3.4.0 in Windows CI.** Update the Qbs executable used to build Qt Creator.
