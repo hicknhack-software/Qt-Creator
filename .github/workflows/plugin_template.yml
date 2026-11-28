@@ -58,7 +58,7 @@ jobs:
       run: >
         python scripts/plugin_template_ci.py expand
         --output plugin
-        --qt-version 6.11.1
+        --qt-version 6.12.1
         --qtc-version ${{ steps.versions.outputs.qtc_version }}
 
     - name: Install system libs and download Qt

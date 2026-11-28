@@ -7,7 +7,7 @@ on:
       - 'doc/**'
 
 env:
-  QT_VERSION: "6.12.0"
+  QT_VERSION: "6.12.1"
   MACOS_DEPLOYMENT_TARGET: "14.4"
   CLANG_VERSION: "23.1.1"
   ELFUTILS_VERSION: "0.175"
@@ -186,7 +186,7 @@ jobs:
             COMMAND
               sudo apt install chrpath
                                libgl1-mesa-dev libvulkan-dev libxcb-xinput-dev libxcb-xinerama0-dev libxkbcommon-dev libxkbcommon-x11-dev
-                               libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-randr0 libxcb-icccm4 libsecret-1-dev libpulse0
+                               libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-randr0 libxcb-icccm4 libsecret-1-dev libpulse0 libva2 libva-drm2
                                libxcb-cursor0 xvfb glslc spirv-headers
             RESULT_VARIABLE result
           )
