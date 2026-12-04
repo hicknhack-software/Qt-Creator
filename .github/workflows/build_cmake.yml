@@ -14,7 +14,7 @@ env:
   CMAKE_VERSION: "4.2.8"
   NINJA_VERSION: "1.13.2"
   BUILD_TYPE: Release
-  CCACHE_VERSION: 4.14.3
+  CCACHE_VERSION: 4.14.4
   QT_MIRRORS: download.qt.io;mirrors.ocf.berkeley.edu/qt;ftp.fau.de/qtproject;mirrors.sau.edu.cn/qt
 
 jobs:
