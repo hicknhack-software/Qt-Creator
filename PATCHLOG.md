@@ -114,3 +114,5 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Use Qt 6.12.1 in desktop and plugin-template CI.** Install the VA-API runtimes required by
   Qt Multimedia on Ubuntu.
+
+- **Update CMake and ccache in desktop CI.** Use CMake 4.5.1 and ccache 4.14.4.
