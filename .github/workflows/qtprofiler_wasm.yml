@@ -2,7 +2,8 @@ name: Qt Profiler WebAssembly
 
 # Builds the standalone qtprofiler for WebAssembly and packs it as the npm
 # package described in src/tools/qtprofiler/npm. Every push builds and packs;
-# a v* tag, or a manual run given a version, also stages the package on npm.
+# in the upstream repository, a v* tag or a manual run given a version also
+# stages the package on npm.
 # A staged version is only public once a maintainer approves it with 2FA, on
 # npmjs.com or with "npm stage approve".
 
@@ -115,7 +116,7 @@ jobs:
   publish:
     name: Stage on npm
     needs: build
-    if: needs.build.outputs.publish == 'true'
+    if: needs.build.outputs.publish == 'true' && github.repository == 'qt-creator/qt-creator'
     runs-on: ubuntu-latest
     # Name this environment in the package's trusted publisher settings on
     # npmjs.com, and give it required reviewers or branch rules as needed.
