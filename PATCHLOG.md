@@ -116,3 +116,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   Qt Multimedia on Ubuntu.
 
 - **Update CMake and ccache in desktop CI.** Use CMake 4.5.1 and ccache 4.14.4.
+
+- **Stage the Profiler WebAssembly package only upstream.** Fork builds still
+  upload the versioned npm package as a workflow artifact.
