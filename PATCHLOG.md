@@ -111,3 +111,5 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Prepare the x64 Qt kit directory for Windows Qbs CI.** Create the shared directory
   before aqt starts extracting Qt archives in parallel.
+
+- **Update ccache in desktop CI.** Use ccache 4.14.4.
