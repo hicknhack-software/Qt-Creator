@@ -113,3 +113,6 @@ Changes maintained by the Qt Creator fork, in patch order.
   before aqt starts extracting Qt archives in parallel.
 
 - **Update ccache in desktop CI.** Use ccache 4.14.4.
+
+- **Stage the Profiler WebAssembly package only upstream.** Fork builds still
+  upload the versioned npm package as a workflow artifact.
