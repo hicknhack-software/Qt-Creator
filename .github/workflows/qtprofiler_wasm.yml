@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: linux-x64, runner: ubuntu-latest }
+          - { platform: linux-x64, runner: ubuntu-24.04 }
           - { platform: linux-arm64, runner: ubuntu-24.04-arm }
           - { platform: darwin-arm64, runner: macos-latest }
           - { platform: darwin-x64, runner: macos-15-intel }
@@ -76,7 +76,7 @@ jobs:
       uses: actions/cache/restore@v4
       with:
         path: builds/qtprofiler-cli-qt/install
-        key: qtprofiler-cli-qt-${{ matrix.platform }}-${{ hashFiles('scripts/build-qtprofiler-cli.py', 'src/tools/qtprofiler/qt-configure-options.txt', 'src/tools/qtprofiler-cli/qt-configure-options.txt', 'src/tools/qtprofiler/qt-patches/**') }}
+        key: qtprofiler-cli-qt-${{ matrix.platform }}-${{ matrix.runner }}-${{ hashFiles('scripts/build-qtprofiler-cli.py', 'src/tools/qtprofiler/qt-configure-options.txt', 'src/tools/qtprofiler-cli/qt-configure-options.txt', 'src/tools/qtprofiler/qt-patches/**') }}
 
     - name: Build the static Qt
       if: steps.qt-cache.outputs.cache-hit != 'true'
