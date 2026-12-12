@@ -124,3 +124,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Keep the Linux x64 Profiler CLI compatible with glibc 2.39.** Build it on
   Ubuntu 24.04 and key the static Qt cache by runner image.
+
+- **Update the Profiler CLI workflow actions.** Use current releases for
+  checkout, Python setup, static Qt caching, and artifact transfers.

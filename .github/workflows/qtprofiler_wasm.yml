@@ -40,9 +40,9 @@ jobs:
           - { platform: win32-arm64, runner: windows-11-arm }
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.12"
 
@@ -73,7 +73,7 @@ jobs:
     # build of the tool keeps it.
     - name: Restore the static Qt
       id: qt-cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       with:
         path: builds/qtprofiler-cli-qt/install
         key: qtprofiler-cli-qt-${{ matrix.platform }}-${{ matrix.runner }}-${{ hashFiles('scripts/build-qtprofiler-cli.py', 'src/tools/qtprofiler/qt-configure-options.txt', 'src/tools/qtprofiler-cli/qt-configure-options.txt', 'src/tools/qtprofiler/qt-patches/**') }}
@@ -85,7 +85,7 @@ jobs:
 
     - name: Save the static Qt
       if: steps.qt-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: builds/qtprofiler-cli-qt/install
         key: ${{ steps.qt-cache.outputs.cache-primary-key }}
@@ -120,7 +120,7 @@ jobs:
         fi
         exit $status
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: qtprofiler-cli-${{ matrix.platform }}
         path: cli/${{ matrix.platform }}
@@ -191,7 +191,7 @@ jobs:
         node-version: "24"
         package-manager-cache: false
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@v8
       with:
         pattern: qtprofiler-cli-*
         path: cli
