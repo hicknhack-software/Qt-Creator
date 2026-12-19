@@ -117,3 +117,6 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Stage the Profiler WebAssembly package only upstream.** Fork builds still
   upload the versioned npm package as a workflow artifact.
+
+- **Refresh the desktop CI build tools.**
+  Use CMake 4.2.9 for desktop builds and packaged Qbs 3.4.1 for Windows Qbs builds.
