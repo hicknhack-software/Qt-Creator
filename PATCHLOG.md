@@ -127,3 +127,7 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Update the Profiler CLI workflow actions.** Use current releases for
   checkout, Python setup, static Qt caching, and artifact transfers.
+
+- **Refresh the desktop CI build tools.**
+  Use CMake 4.5.2 for desktop builds and packaged Qbs 3.4.1 for Windows Qbs builds.
+  Use Vulkan SDK 1.4.370.0 for the Windows CMake build.
