@@ -120,3 +120,5 @@ Changes maintained by the Qt Creator fork, in patch order.
 
 - **Refresh the desktop CI build tools.**
   Use CMake 4.2.9 for desktop builds and packaged Qbs 3.4.1 for Windows Qbs builds.
+
+- **Update the CycloneDX Python library used by CI.** Use 11.14.0 for SBOM generation and validation.
